@@ -726,3 +726,283 @@
     transition: none;
   }
 }
+
+/* ============================================================
+   Hero — title block + scroll cue
+   ============================================================ */
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: end;
+}
+
+@media screen and (min-width: 990px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+    gap: var(--space-2xl);
+  }
+}
+
+/* Drawing-sheet title block in the opposite corner to the headline. */
+.hero__block {
+  border-top: 1px solid rgba(244, 222, 132, 0.4);
+  padding-top: var(--space-md);
+}
+
+.hero__block-list {
+  margin: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.hero__block-list dt {
+  color: var(--brass);
+  margin-bottom: 0.3rem;
+}
+
+.hero__block-list dd {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: rgba(244, 241, 236, 0.86);
+}
+
+.hero__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+.hero__spec {
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.hero__scroll {
+  flex: none;
+  color: rgba(244, 241, 236, 0.5);
+  padding-bottom: var(--space-xs);
+  position: relative;
+  padding-right: 2.25rem;
+}
+
+/* A short rule that travels downward, the one ambient motion on the page. */
+.hero__scroll::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0.75rem;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--brass);
+  transform-origin: right;
+  animation: scroll-cue 2.4s var(--ease) infinite;
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: scaleX(0.35);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .hero__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll::after {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Featured / editorial band
+   ============================================================ */
+
+.feature {
+  padding-block: var(--space-2xl);
+}
+
+.feature__grid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+/* Deliberately off-centre: the image runs wide, the text sits in a narrow
+   measure beside it rather than in a matching half. */
+@media screen and (min-width: 990px) {
+  .feature__grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+.feature__media .media {
+  display: block;
+}
+
+.feature__heading {
+  margin-bottom: var(--space-md);
+}
+
+.feature__text {
+  margin-bottom: var(--space-lg);
+  max-width: 42ch;
+}
+
+/* ============================================================
+   Capabilities
+   ============================================================ */
+
+.cap__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-lg) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cap__item {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--space-sm);
+}
+
+.cap__index {
+  color: var(--accent);
+  margin: 0 0 var(--space-xs);
+}
+
+.cap__title {
+  margin-bottom: var(--space-xs);
+}
+
+.cap__body {
+  margin-bottom: var(--space-md);
+}
+
+.cap__spec {
+  border-top-color: var(--rule);
+}
+
+/* ============================================================
+   Audiences
+   ============================================================ */
+
+.aud__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .aud__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.aud__item {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-md);
+}
+
+/* ============================================================
+   FAQ — native details/summary, no JavaScript
+   ============================================================ */
+
+.faq {
+  border-top: 2px solid var(--ink);
+  max-width: 62rem;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-h3);
+  letter-spacing: var(--tracking-head);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__q:hover {
+  color: var(--accent);
+}
+
+/* Plus that becomes a minus when open. */
+.faq__icon {
+  flex: none;
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--accent);
+  transition: transform var(--dur) var(--ease);
+}
+
+.faq__icon::after {
+  transform: rotate(90deg);
+}
+
+.faq__item[open] .faq__icon::after {
+  transform: rotate(0deg);
+}
+
+.faq__a {
+  padding-bottom: var(--space-md);
+  max-width: var(--measure);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon::before,
+  .faq__icon::after {
+    transition: none;
+  }
+}
+
+/* Inside the hero grid the column already governs the measure; the standalone
+   percentage cap would shrink the headline to roughly a third of the viewport
+   and wrap it to four lines. */
+.hero__grid .hero__content {
+  max-width: none;
+}

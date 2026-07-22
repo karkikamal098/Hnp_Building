@@ -26,8 +26,12 @@ export default function Home({loaderData}: Route.ComponentProps) {
     <>
       <Hero />
       <CategoryIndex collections={collections} />
+      <FeaturedWork collections={collections} />
       <Materials />
+      <Capabilities />
       <Process />
+      <WhoWeServe />
+      <Faq />
       <QuoteBand />
     </>
   );
@@ -48,36 +52,71 @@ function Hero() {
       <div className="hero__scrim" />
 
       <div className="hero__inner">
-        <div className="hero__content">
-          <p className="eyebrow hero__eyebrow">Architectural metal</p>
-          <h1 className="display hero__heading">
-            Metal that earns
-            <br />
-            its surface
-          </h1>
-          <p className="lead hero__body">
-            Corten weathers into a stable, self-protecting skin. Stainless holds
-            its brightness in standing water. Aluminum carries the weight the
-            fixing cannot. We cut and fabricate all three to your drawings.
-          </p>
-          <div className="hero__actions">
-            <Link to={QUOTE_URL} className="btn btn--brass">
-              Request a quote
-            </Link>
-            <Link to="/collections" className="btn btn--inverse">
-              Browse products
-            </Link>
+        <div className="hero__grid">
+          <div className="hero__content">
+            <p className="eyebrow hero__eyebrow">Architectural metal</p>
+            <h1 className="display hero__heading">
+              Metal that earns
+              <br />
+              its surface
+            </h1>
+            <p className="lead hero__body">
+              Corten weathers into a stable, self-protecting skin. Stainless
+              holds its brightness in standing water. Aluminum carries the
+              weight the fixing cannot. We cut and fabricate all three to your
+              drawings.
+            </p>
+            <div className="hero__actions">
+              <Link to={QUOTE_URL} className="btn btn--brass">
+                Request a quote
+              </Link>
+              <Link to="/collections" className="btn btn--inverse">
+                Browse products
+              </Link>
+            </div>
+          </div>
+
+          {/*
+            A drawing-sheet title block anchored to the opposite corner. It
+            balances the asymmetric type block and states the three facts that
+            qualify an enquiry before anyone scrolls.
+          */}
+          {/*
+            A div, not an <aside>: the skeleton's app.css styles the bare
+            `aside` element for its cart drawer (position: fixed, parked at
+            right: -400px), which silently threw this block off-screen.
+          */}
+          <div className="hero__block">
+            <dl className="hero__block-list">
+              <div>
+                <dt className="mono">Materials</dt>
+                <dd>{MATERIALS.join(' · ')}</dd>
+              </div>
+              <div>
+                <dt className="mono">Made</dt>
+                <dd>Fabricated in the USA</dd>
+              </div>
+              <div>
+                <dt className="mono">Ordering</dt>
+                <dd>Quoted to your drawings, not from a price list</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
-        <p className="spec-rule hero__spec">
-          {MATERIALS.map((material) => (
-            <span key={material} className="spec-rule__item">
-              {material}
-            </span>
-          ))}
-          <span className="spec-rule__item">Made in USA</span>
-        </p>
+        <div className="hero__foot">
+          <p className="spec-rule hero__spec">
+            {MATERIALS.map((material) => (
+              <span key={material} className="spec-rule__item">
+                {material}
+              </span>
+            ))}
+            <span className="spec-rule__item">Made in USA</span>
+          </p>
+          <p className="hero__scroll mono" aria-hidden="true">
+            Scroll
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -280,6 +319,224 @@ function Process() {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Editorial band. Leads with the first category that has a photograph so the
+ * page gets one large-format image rather than only grid thumbnails; falls
+ * back to a material placeholder while photography is pending.
+ */
+function FeaturedWork({collections}: {collections: HomeCollection[]}) {
+  const featured = collections.find((c) => c.image) ?? collections[0];
+  if (!featured) return null;
+
+  return (
+    <section className="feature">
+      <div className="wrap">
+        <div className="feature__grid">
+          <div className="feature__media">
+            <span className="media media--wide">
+              {featured.image ? (
+                <Image
+                  data={featured.image}
+                  className="media__img"
+                  sizes="(min-width: 990px) 60vw, 100vw"
+                  aspectRatio="16/10"
+                  loading="lazy"
+                />
+              ) : (
+                <Placeholder label={featured.title} seed={featured.handle} />
+              )}
+            </span>
+          </div>
+
+          <div className="feature__body">
+            <p className="eyebrow">Built work</p>
+            <h2 className="h2 feature__heading">
+              Cut, formed and finished to the drawing
+            </h2>
+            <p className="body feature__text">
+              Nothing here is stock. Panels are cut to the opening, planters are
+              built to the planting depth, and water features are sized to the
+              pump and the basin they sit in. The detail that takes the longest
+              is almost always the fixing.
+            </p>
+            <Link to="/inspiration" className="btn btn--ghost">
+              See the gallery
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * What the shop can do. Deliberately describes processes rather than quoting
+ * capacities — bed sizes, thicknesses and tolerances are left [TBC] rather
+ * than guessed, because specifiers read them as commitments.
+ */
+const CAPABILITIES = [
+  {
+    title: 'Cutting',
+    body: 'Profiles and perforation patterns cut from sheet, including custom artwork supplied as vector files.',
+    spec: '[TBC] Add your maximum sheet size',
+  },
+  {
+    title: 'Forming',
+    body: 'Folding and rolling to produce boxes, bowls, returns and radiused edges.',
+    spec: '[TBC] Add your brake capacity',
+  },
+  {
+    title: 'Welding & assembly',
+    body: 'Fabricated assemblies with dressed and finished seams, built as one piece where transport allows.',
+    spec: '[TBC] Add your welding processes',
+  },
+  {
+    title: 'Finishing',
+    body: 'Mill, brushed and pre-weathered finishes, plus applied colour on aluminum.',
+    spec: '[TBC] Add your finish options',
+  },
+];
+
+function Capabilities() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <header className="sec-head">
+          <div>
+            <p className="eyebrow">Fabrication</p>
+            <h2 className="h2">What happens in the shop</h2>
+          </div>
+          <p className="body sec-head__intro">
+            The same four processes cover almost everything we make, whether it
+            is a single planter or a run of screens.
+          </p>
+        </header>
+
+        <ul className="cap__grid">
+          {CAPABILITIES.map((capability, index) => (
+            <li key={capability.title} className="cap__item">
+              <p className="cap__index mono">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h3 className="h3 cap__title">{capability.title}</h3>
+              <p className="body cap__body">{capability.body}</p>
+              <p className="spec-rule cap__spec">
+                <span className="spec-rule__item">{capability.spec}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const AUDIENCES = [
+  {
+    title: 'Architects & designers',
+    body: 'Drawings in, quoted against the detail. We will flag where a span or a thickness will not behave before it reaches site.',
+  },
+  {
+    title: 'Landscape contractors',
+    body: 'Edging, planters and screens sized to the planting plan, crated so they can be handled without lifting equipment.',
+  },
+  {
+    title: 'Homeowners',
+    body: 'A photograph of the space and rough dimensions is enough to start. We will tell you what is realistic.',
+  },
+];
+
+function WhoWeServe() {
+  return (
+    <section className="section dark">
+      <div className="wrap">
+        <header className="mat__head">
+          <p className="eyebrow">Who we work with</p>
+          <h2 className="h2" style={{marginBottom: 'var(--space-md)'}}>
+            Drawings, plans or a photograph
+          </h2>
+          <p className="lead">
+            The process is the same whoever sends it — the level of detail we
+            need back is what changes.
+          </p>
+        </header>
+
+        <ul className="aud__grid">
+          {AUDIENCES.map((audience, index) => (
+            <li key={audience.title} className="aud__item">
+              <p className="mat__index mono">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h3 className="h3 mat__title">{audience.title}</h3>
+              <p className="body">{audience.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const FAQS = [
+  {
+    q: 'Why are there no prices on the site?',
+    a: 'Because nothing is stock. The same screen costs different amounts depending on the size, the thickness, the pattern and how it is fixed. Quoting from a price list would mean quoting the wrong number.',
+  },
+  {
+    q: 'Will Corten stain what is underneath it?',
+    a: 'During the first seasons, yes — run-off will mark porous surfaces such as concrete, paving and render. It is worth detailing the base to catch it. Once the patina stabilises the run-off largely stops.',
+  },
+  {
+    q: 'Can you cut my own artwork or logo?',
+    a: 'Usually. Send vector artwork with your enquiry and we will tell you whether it can be cut at the size and thickness you need, and whether it needs bridging to stay rigid.',
+  },
+  {
+    q: 'Do you install?',
+    a: '[TBC] Confirm whether you install, or supply only with installation guidance for the customer’s contractor.',
+  },
+  {
+    q: 'How long does an order take?',
+    a: '[TBC] Add your typical lead time from approved drawing to despatch.',
+  },
+  {
+    q: 'Do you ship nationwide?',
+    a: '[TBC] Confirm your shipping coverage and whether crating is included.',
+  },
+];
+
+function Faq() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <header className="sec-head">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2 className="h2">Before you ask for a quote</h2>
+          </div>
+          <p className="body sec-head__intro">
+            If your question is not here, the quote form is the fastest way to
+            reach someone who can answer it.
+          </p>
+        </header>
+
+        <div className="faq">
+          {FAQS.map((item) => (
+            <details key={item.q} className="faq__item">
+              <summary className="faq__q">
+                <span>{item.q}</span>
+                <span className="faq__icon" aria-hidden="true" />
+              </summary>
+              <div className="faq__a">
+                <p className="body">{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
