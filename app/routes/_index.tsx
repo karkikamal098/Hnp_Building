@@ -2,6 +2,7 @@ import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import type {Route} from './+types/_index';
 import {QUOTE_URL, MATERIALS} from '~/lib/navigation';
+import {Placeholder} from '~/components/Placeholder';
 
 export const meta: Route.MetaFunction = () => [
   {title: 'H&P Building — Architectural metal fabricated in the USA'},
@@ -36,17 +37,24 @@ function Hero() {
   return (
     <section className="hero">
       {/*
-        No hero photograph is uploaded yet, so this falls back to a patina
-        gradient rather than a stock illustration. Replace with a full-bleed
-        installation shot — see SETUP.md.
+        No hero photograph is uploaded yet. Rather than a stock illustration
+        this falls back to a patina field overlaid with a perforation grid —
+        the same cut pattern H&P put into their screens — so the page reads as
+        designed rather than unfinished. Replace with a full-bleed installation
+        shot when photography exists; see SETUP.md.
       */}
       <div className="hero__placeholder" />
+      <div className="hero__perf" aria-hidden="true" />
       <div className="hero__scrim" />
 
       <div className="hero__inner">
         <div className="hero__content">
           <p className="eyebrow hero__eyebrow">Architectural metal</p>
-          <h1 className="display hero__heading">Metal that earns its surface</h1>
+          <h1 className="display hero__heading">
+            Metal that earns
+            <br />
+            its surface
+          </h1>
           <p className="lead hero__body">
             Corten weathers into a stable, self-protecting skin. Stainless holds
             its brightness in standing water. Aluminum carries the weight the
@@ -116,7 +124,12 @@ function CategoryIndex({collections}: {collections: HomeCollection[]}) {
                         sizes="(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw"
                         aspectRatio="3/4"
                       />
-                    ) : null}
+                    ) : (
+                      <Placeholder
+                        label={collection.title}
+                        seed={collection.handle}
+                      />
+                    )}
                   </span>
                   <span className="card__meta">
                     <span className="card__index mono">
@@ -156,6 +169,9 @@ const MATERIAL_BLOCKS = [
       'No coating required',
       'Rust-toned finish',
     ],
+    // Swatch renders the material itself in CSS, so the section carries a
+    // visual without waiting on photography.
+    swatch: 'swatch--corten',
   },
   {
     title: 'Stainless steel',
@@ -166,12 +182,14 @@ const MATERIAL_BLOCKS = [
       'Holds a bright finish',
       'Suited to water contact',
     ],
+    swatch: 'swatch--stainless',
   },
   {
     title: 'Aluminum',
     designation: '[TBC] Add the alloys and finishes you supply',
     body: 'The lightest of the three. Specified where weight governs the fixing, or where a painted or anodised colour is required.',
     props: ['Light weight', 'Will not rust', 'Takes applied finishes'],
+    swatch: 'swatch--aluminum',
   },
 ];
 
@@ -193,6 +211,7 @@ function Materials() {
         <ul className="mat__grid">
           {MATERIAL_BLOCKS.map((material, index) => (
             <li key={material.title}>
+              <div className={`swatch ${material.swatch}`} aria-hidden="true" />
               <p className="mat__index mono">
                 {String(index + 1).padStart(2, '0')}
               </p>

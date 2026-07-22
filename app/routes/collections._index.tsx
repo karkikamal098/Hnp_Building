@@ -1,6 +1,7 @@
 import {Link} from 'react-router';
 import {Image, getPaginationVariables, Pagination} from '@shopify/hydrogen';
 import type {Route} from './+types/collections._index';
+import {Placeholder} from '~/components/Placeholder';
 
 export const meta: Route.MetaFunction = () => [
   {title: 'Products — H&P Building'},
@@ -61,7 +62,12 @@ export default function CollectionsIndex({loaderData}: Route.ComponentProps) {
                                 aspectRatio="3/4"
                                 loading={index < 4 ? 'eager' : 'lazy'}
                               />
-                            ) : null}
+                            ) : (
+                              <Placeholder
+                                label={collection.title}
+                                seed={collection.handle}
+                              />
+                            )}
                           </span>
                           <span className="card__meta">
                             <span className="card__index mono">

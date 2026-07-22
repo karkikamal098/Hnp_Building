@@ -1,6 +1,7 @@
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {SpecRule} from '~/components/SpecRule';
+import {Placeholder} from '~/components/Placeholder';
 import {specsFromMetafields} from '~/lib/specs';
 
 export type ProductCardData = {
@@ -46,7 +47,9 @@ export function ProductCard({
             aspectRatio="3/4"
             loading="lazy"
           />
-        ) : null}
+        ) : (
+          <Placeholder label={product.title} seed={product.handle} />
+        )}
       </span>
 
       <span className="card__meta">

@@ -2,6 +2,7 @@ import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import type {Route} from './+types/inspiration';
 import {QUOTE_URL} from '~/lib/navigation';
+import {Placeholder} from '~/components/Placeholder';
 
 export const meta: Route.MetaFunction = () => [
   {title: 'Inspiration gallery — H&P Building'},
@@ -64,7 +65,12 @@ export default function Inspiration({loaderData}: Route.ComponentProps) {
                           aspectRatio="3/4"
                           loading={index < 4 ? 'eager' : 'lazy'}
                         />
-                      ) : null}
+                      ) : (
+                        <Placeholder
+                          label={article.title}
+                          seed={article.handle}
+                        />
+                      )}
                     </span>
                     <span className="card__meta">
                       <span className="card__index mono">
