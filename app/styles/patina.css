@@ -1,0 +1,488 @@
+/*
+  H&P Building — "Patina" design system
+
+  Concept: Corten is the only architectural material engineered to change.
+  The palette is achromatic-dominant. Brass (sampled from the H&P logo mark)
+  is the brand accent and is only ever used on black; oxide (weathering steel)
+  is the accent on light grounds, because brass cannot clear contrast on bone.
+*/
+
+:root {
+  /* ---- Brand — sampled from the logo mark ---- */
+  --black: #000000;
+  --brass: #f4de84;
+  --brass-deep: #7d6413;
+
+  /* ---- Material palette ---- */
+  --bone: #f4f1ec;
+  --bone-deep: #e8e4dc;
+  --slate: #16181a;
+  --graphite: #5a5f63;
+  --mill: #c9c6c0;
+  --oxide: #9c4a21;
+  --oxide-bright: #b85c2c;
+
+  /* ---- Semantic ---- */
+  --ground: var(--bone);
+  --ink: var(--slate);
+  --ink-muted: var(--graphite);
+  --rule: var(--mill);
+  --accent: var(--oxide);
+
+  /* ---- Type ---- */
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.75rem, 1.2rem + 6.6vw, 7rem);
+  --text-h1: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 1.15rem + 2.5vw, 3rem);
+  --text-h3: clamp(1.25rem, 1rem + 1.05vw, 1.875rem);
+  --text-body: clamp(1rem, 0.96rem + 0.17vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-spec: 0.6875rem;
+
+  --leading-tight: 0.94;
+  --leading-snug: 1.12;
+  --leading-body: 1.62;
+
+  --tracking-display: -0.035em;
+  --tracking-head: -0.02em;
+  --tracking-spec: 0.14em;
+
+  /* ---- Space ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: clamp(5rem, 3rem + 9vw, 11rem);
+
+  /* ---- Layout ---- */
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  --max: 1680px;
+  --measure: 62ch;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur: 340ms;
+  --dur-slow: 900ms;
+
+  --header-height: 5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.section {
+  padding-block: var(--space-3xl);
+}
+
+.section--tight {
+  padding-block: var(--space-xl);
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+
+.display,
+.h1,
+.h2,
+.h3 {
+  font-weight: 600;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.display {
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-head);
+}
+
+.h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-head);
+}
+
+.body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.lead {
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+/*
+  Mono is the voice of the engineering drawing. Every piece of spec data,
+  every eyebrow, every index number. This is the signature of the system.
+*/
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+
+/* ============================================================
+   The spec rule — the repeating identity motif
+   ============================================================ */
+
+.spec-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.spec-rule__item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.spec-rule__item dd {
+  margin: 0;
+}
+
+.spec-rule__item + .spec-rule__item::before {
+  content: "·";
+  margin-inline: var(--space-xs);
+  color: var(--rule);
+}
+
+/* ============================================================
+   Buttons — square, hairline, no radius
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.95rem 1.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bone);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+
+.btn--brass {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--black);
+}
+
+.btn--brass:hover {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--black);
+}
+
+.btn--inverse {
+  background: transparent;
+  color: var(--bone);
+  border-color: rgba(244, 241, 236, 0.42);
+}
+
+.btn--inverse:hover {
+  background: var(--bone);
+  color: var(--black);
+  border-color: var(--bone);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  transition: background-size var(--dur) var(--ease);
+  padding-bottom: 2px;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* ============================================================
+   Dark ground — brand black, brass accent
+   ============================================================ */
+
+.dark {
+  background: var(--black);
+  color: var(--bone);
+  --ink: var(--bone);
+  --ink-muted: rgba(244, 241, 236, 0.66);
+  --rule: rgba(244, 222, 132, 0.26);
+  --ground: var(--black);
+  --accent: var(--brass);
+}
+
+/* ============================================================
+   Media
+   ============================================================ */
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bone-deep);
+  display: block;
+}
+
+.media > img,
+.media > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media--tall {
+  aspect-ratio: 3 / 4;
+}
+.media--square {
+  aspect-ratio: 1;
+}
+.media--wide {
+  aspect-ratio: 16 / 10;
+}
+
+.media__img {
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+a:hover .media__img {
+  transform: scale(1.03);
+}
+
+/* ============================================================
+   Focus — visible, never removed
+   ============================================================ */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--oxide);
+  outline-offset: 3px;
+}
+
+.dark a:focus-visible,
+.dark button:focus-visible,
+.dark input:focus-visible,
+.dark textarea:focus-visible {
+  outline-color: var(--brass);
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+
+.field {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.field label,
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-body);
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* ============================================================
+   Accessibility
+   ============================================================ */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--brass);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  letter-spacing: var(--tracking-spec);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  a:hover .media__img {
+    transform: none;
+  }
+}
